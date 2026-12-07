@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalender Akademik | SIAKAD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div><strong>SIAKAD</strong><small>Sistem Informasi Akademik</small></div>
+      </div>
+      <div class="profile-mini">
+        <div class="avatar campus-logo"><img src="assets/siakad-logo.jpg" alt="Logo kampus"></div>
+        <div><strong>Mahasiswa</strong><small><span class="online-dot"></span> Online</small></div>
+      </div>
+      <div class="nav-label">MENU UTAMA</div>
+      <nav class="nav-menu">
+        <a href="#" class="nav-link"><span>⌂</span> Dashboard</a>
+        <a href="#" class="nav-link"><span>▧</span> Kartu Rencana Studi</a>
+        <a href="#" class="nav-link"><span>▤</span> Kartu Hasil Studi</a>
+        <a href="#" class="nav-link"><span>▥</span> Transkrip Nilai</a>
+        <a href="#" class="nav-link active"><span>▦</span> Kalender Akademik</a>
+        <a href="#" class="nav-link"><span>♧</span> Pengingat Saya</a>
+        <a href="#" class="nav-link"><span>▣</span> Materi Kuliah</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="prototype-note"><span class="dot"></span> Mode prototipe penelitian</div>
+        <small>© 2026 SIAKAD • Demo</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb">SIAKAD <span>/</span> Layanan Akademik <span>/</span> <b>Kalender Akademik</b></div>
+        <div class="top-actions">
+          <button class="icon-btn notification-btn" id="topBell" title="Lihat notifikasi">♧<i></i></button>
+          <div class="top-avatar">TM</div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">LAYANAN AKADEMIK</p>
+          <h1>Kalender Akademik</h1>
+          <p class="subtitle">Pantau agenda kampus dan jangan lewatkan jadwal pentingmu.</p>
+        </div>
+        <button class="primary-btn" id="addEventBtn">＋ Tambah agenda demo</button>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-icon blue">▦</div><div><span>Total agenda</span><strong id="totalEvents">8</strong><small>Dalam kalender demo</small></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon orange">◷</div><div><span>Agenda mendatang</span><strong id="upcomingEvents">5</strong><small>Belum terlaksana</small></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green">♧</div><div><span>Pengingat aktif</span><strong id="activeReminders">6</strong><small>Notifikasi terjadwal</small></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="calendar-panel panel">
+          <div class="panel-header calendar-header">
+            <div><h2>Jadwal kegiatan</h2><p>Pilih tanggal untuk melihat detail agenda.</p></div>
+            <div class="month-controls">
+              <button id="prevMonth" class="circle-btn" aria-label="Bulan sebelumnya">‹</button>
+              <strong id="monthLabel">Desember 2026</strong>
+              <button id="nextMonth" class="circle-btn" aria-label="Bulan berikutnya">›</button>
+            </div>
+          </div>
+          <div class="calendar-legend">
+            <span><i class="legend-dot blue-dot"></i> Akademik</span>
+            <span><i class="legend-dot orange-dot"></i> Administrasi</span>
+            <span><i class="legend-dot green-dot"></i> Ujian</span>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+          <div class="selected-date-bar"><div><span class="selected-kicker">AGENDA TANGGAL</span><strong id="selectedDateLabel">8 Desember 2026</strong></div><span class="selected-count" id="selectedCount">2 agenda</span></div>
+          <div id="selectedEvents" class="selected-events"></div>
+        </div>
+
+        <aside class="right-column">
+          <div class="panel upcoming-panel">
+            <div class="panel-header"><div><h2>Agenda terdekat</h2><p>Jadwal yang akan datang</p></div><span class="tiny-badge">Mendatang</span></div>
+            <div id="upcomingList" class="upcoming-list"></div>
+            <button class="text-btn" id="showAllEvents">Lihat semua agenda <span>→</span></button>
+          </div>
+          <div class="panel reminder-panel">
+            <div class="panel-header"><div><h2>Pengaturan pengingat</h2><p>Atur kapan kamu ingin diingatkan</p></div><span class="bell-circle">♧</span></div>
+            <div class="reminder-setting">
+              <div><strong>Notifikasi pengingat</strong><small>Aktifkan pengingat untuk agenda</small></div>
+              <label class="switch"><input type="checkbox" id="reminderToggle" checked><span></span></label>
+            </div>
+            <div class="form-row"><label for="reminderDays">Ingatkan saya</label><select id="reminderDays"><option value="1">1 hari sebelumnya</option><option value="3" selected>3 hari sebelumnya</option><option value="7">7 hari sebelumnya</option></select></div>
+            <div class="reminder-info"><span>ⓘ</span> Pengaturan ini berlaku untuk agenda yang memiliki pengingat.</div>
+            <button class="secondary-btn" id="saveReminder">Simpan pengaturan</button>
+          </div>
+        </aside>
+      </section>
+      <footer>© 2026 SIAKAD • Prototipe fitur kalender akademik dan pengingat otomatis</footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="modal-backdrop" id="eventModal">
+    <div class="modal">
+      <div class="modal-head"><div><p class="eyebrow">AGENDA BARU</p><h2>Tambah agenda demo</h2></div><button class="close-btn" id="closeModal">×</button></div>
+      <form id="eventForm">
+        <label>Nama kegiatan<input id="eventTitle" required placeholder="Contoh: Batas pengisian KRS"></label>
+        <div class="form-two">
+          <label>Tanggal<input type="date" id="eventDate" required></label>
+          <label>Kategori<select id="eventCategory"><option value="academic">Akademik</option><option value="admin">Administrasi</option><option value="exam">Ujian</option></select></label>
+        </div>
+        <label>Keterangan<textarea id="eventDescription" rows="3" placeholder="Tambahkan informasi singkat..."></textarea></label>
+        <label class="check-label"><input type="checkbox" id="eventReminder" checked> Aktifkan pengingat untuk agenda ini</label>
+        <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Batal</button><button type="submit" class="primary-btn">Simpan agenda</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal detail-modal">
+      <div class="modal-head"><div><p class="eyebrow">DETAIL KEGIATAN</p><h2 id="detailTitle">Nama kegiatan</h2></div><button class="close-btn" id="closeDetail">×</button></div>
+      <div id="detailContent"></div>
+      <div class="modal-actions"><button class="secondary-btn" id="closeDetailBottom">Tutup</button></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
